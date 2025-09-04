@@ -1,0 +1,183 @@
+/* Font Family */
+@font-face {
+    font-family: 'Manrope';
+    src: url(https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap);
+}
+
+/* Colors */
+:root {
+    --white: hsl(0, 0%, 100%);
+    --grey-900: hsl(217, 19%, 35%);
+    --grey-500: hsl(214, 17%, 51%);
+    --grey-400: hsl(212, 23%, 69%);
+    --grey-200: hsl(210, 46%, 95%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Manrope', sans-serif;
+    font-weight: normal;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--grey-200);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    height: 100vh;
+}
+
+article {
+    display: flex;
+    flex-direction: row;
+    border-radius: 10px;
+    background-color: var(--white);
+    overflow: hidden;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    /* Ensure positioning context */
+
+}
+
+article img {
+    width: 36%;
+    height: auto;
+    object-fit: cover;
+}
+
+article .description {
+    /* display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5rem; */
+    display: grid;
+    padding: 2rem;
+    gap: min(1.25rem, 2vh);
+}
+
+article .description h2 {
+    color: var(--grey-900);
+    font-weight: bold;
+    font-size: 1.25rem;
+    line-height: 130%;
+    letter-spacing: 0.25%;
+}
+
+article .description p {
+    color: var(--grey-500);
+    font-weight: mdeium;
+    line-height: 140%;
+    letter-spacing: 0.12%;
+}
+
+article footer {
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    /* Add this */
+
+}
+
+article footer img {
+    border-radius: 50%;
+    width: 40px;
+    height: auto;
+}
+
+article footer .author-info {
+    flex-grow: 1;
+}
+
+article footer .author-info p {
+    color: var(--grey-900);
+    /* font-family: 'Monrope', sans-serif; */
+    font-weight: bold;
+    line-height: 140%;
+    letter-spacing: 0.12%;
+}
+
+
+article footer .author-info time {
+    color: var(--grey-400);
+    /* font-family: 'Monrope', sans-serif; */
+    font-weight: medium;
+    line-height: 140%;
+    letter-spacing: 0.12%;
+}
+
+article footer #share-button {
+    background-color: var(--grey-200);
+    border: none;
+    width: 32px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    z-index: 9;
+
+    img {
+        width: 15px;
+        height: auto;
+    }
+}
+
+article #share-popup {
+    display: none;
+    flex-direction: row;
+    gap: 1rem;
+    background-color: var(--grey-900);
+    padding: 1rem 1.5rem;
+    align-items: center;
+    border-radius: 10px;
+
+    position: absolute;
+    width: calc(100% + 1rem);
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0px;
+    z-index: 8;
+
+    p {
+        color: var(--grey-400);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        font-weight: medium;
+        letter-spacing: 0.2%;
+    }
+}
+
+article #share-popup>button {
+    width: 1.25rem;
+    aspect-ratio: 1/1;
+    border: 0 none;
+    background-color: transparent;
+
+    img {
+        width: 100%;
+        filter: brightness(0) invert(1);
+    }
+}
+
+/* 
+article #share-popup>button img {
+    filter: brightness(0) invert(1);
+} */
+
+article #share-popup p {
+    margin-right: 0.5rem;
+}
+
+@media (max-width: 374px) {
+    article {
+        flex-direction: column;
+    }
+
+    article img {
+        width: 100%;
+        height: auto;
+    }
+}
